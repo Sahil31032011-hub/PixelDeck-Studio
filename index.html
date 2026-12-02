@@ -23,6 +23,24 @@ section{padding:70px 0}.heading{display:flex;justify-content:space-between;gap:2
 .demo{padding:0;overflow:hidden}.demoart{height:175px;padding:22px;display:grid;place-items:center;background:linear-gradient(135deg,#322458,#18515a)}.demo:nth-child(2) .demoart{background:linear-gradient(135deg,#512a4c,#263d70)}.demo:nth-child(3) .demoart{background:linear-gradient(135deg,#17443e,#26304e)}.screen{width:90%;height:125px;border-radius:12px;background:#0b1120;border:1px solid #ffffff44;padding:15px}.screen b{font-size:12px}.lines{height:7px;width:65%;background:#ffffff35;border-radius:8px;margin:12px 0}.tiles{display:flex;gap:8px;height:48px}.tiles i{flex:1;border-radius:7px;background:linear-gradient(130deg,#a48affaa,#72e6dc66)}.demotxt{padding:20px}.demotxt small{color:var(--cyan);font-weight:800;text-transform:uppercase;font-size:10px;letter-spacing:1px}.demotxt h3{margin:5px 0}.demotxt p{color:var(--muted);font-size:13px;margin:0}.demo-actions{display:flex;gap:9px;flex-wrap:wrap;padding:0 20px 20px}.demo-actions .btn{font-size:12px;padding:9px 14px}
 .price{font-size:34px;font-weight:900;margin:8px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}.card ul{padding-left:18px;color:#d7dced;font-size:13px}.card li{padding:4px 0}.featured{border-color:#a48aff99;background:linear-gradient(145deg,#282044,#111725)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.step{border-top:1px solid var(--line);padding-top:18px}.step b{color:var(--purple);font-size:12px}.step h3{margin:8px 0}.step p{font-size:13px;color:var(--muted);margin:0}
+/* Scroll-drawn project journey, adapted from the supplied SVG animation */
+.process-drawing{position:relative;display:grid;grid-template-columns:100px 1fr;gap:28px;max-width:850px;margin:15px auto 0;min-height:620px}
+.process-svg{grid-column:1;grid-row:1;width:100px;height:620px;overflow:visible}
+#process-line{stroke-dasharray:1;stroke-dashoffset:1}
+.process-dot{fill:#171e30;stroke:#a48aff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.process-symbol{fill:none;stroke:#72e6dc;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.process-cards{grid-column:2;grid-row:1;display:grid;grid-template-rows:repeat(4,1fr);gap:0}
+.process-card{align-self:center;padding:18px 22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#171e30,#101522);min-height:112px}
+.process-card b{font-size:11px;color:var(--cyan);letter-spacing:1px}.process-card h3{margin:5px 0}.process-card p{margin:0;color:var(--muted);font-size:13px}
+.process-hand{position:absolute;z-index:2;left:17px;top:0;width:66px;height:88px;filter:drop-shadow(0 8px 16px #0008);pointer-events:none}
+.process-hand svg{width:100%;height:100%}
+.brand .mark{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
+.brand:hover .mark{transform:perspective(400px) translate3d(-5px,0,-8px) rotate(-7deg) scale(.94);filter:drop-shadow(0 0 13px #a48aff88)}
+.navlinks a{position:relative;padding:8px 0}
+.navlinks a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.navlinks a:hover:after,.navlinks a:focus-visible:after{transform:scaleX(1)}
+@media(max-width:600px){.process-drawing{grid-template-columns:54px 1fr;gap:12px;min-height:590px}.process-svg{width:54px;height:590px}.process-hand{left:0;width:52px;height:72px}.process-card{padding:13px;min-height:115px}.process-card p{font-size:12px}}
+
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;background:linear-gradient(120deg,#211b3b,#111725);border:1px solid var(--line);border-radius:25px;padding:34px}.contact h2{font-size:38px;line-height:1.1;margin:10px 0}.muted{color:var(--muted)}form{display:grid;gap:11px}.field{width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:#090e19;color:white;font:inherit}textarea.field{min-height:110px;resize:vertical}.note{font-size:11px;color:#9ca6bc}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(1deg)}}
@@ -53,13 +71,54 @@ section{padding:70px 0}.heading{display:flex;justify-content:space-between;gap:2
 <article class="card featured reveal"><h3>Starter website</h3><div class="price">₹700 <small>starting at</small></div><p class="muted">For a simple personal, project or event website.</p><ul><li>One-page website</li><li>Mobile-friendly design</li><li>Basic animations</li><li>One revision round</li></ul><a class="btn" href="#contact">Ask about this</a></article>
 <article class="card reveal"><h3>Custom experience</h3><div class="price">₹500 <small>starting at</small></div><p class="muted">For invitations, greeting pages and custom concepts.</p><ul><li>Custom visual theme</li><li>Interactive details</li><li>Responsive layout</li><li>One revision round</li></ul><a class="btn alt" href="#contact">Ask about this</a></article>
 </div><p class="note">Introductory example prices only. Have a parent or guardian supervise customer contact, agreements and payments.</p></div></section>
-<section id="process"><div class="wrap"><div class="heading reveal"><div><div class="kicker">The process</div><h2>From idea to <span class="grad">finished project.</span></h2></div></div><div class="steps">
-<div class="step reveal"><b>01 / BRIEF</b><h3>Share your idea</h3><p>Tell us the purpose, audience, content and examples you like.</p></div><div class="step reveal"><b>02 / PLAN</b><h3>Agree on scope</h3><p>Confirm features, price, deadline and revision limits.</p></div><div class="step reveal"><b>03 / CREATE</b><h3>Design & build</h3><p>We create the first version and test desktop and mobile.</p></div><div class="step reveal"><b>04 / DELIVER</b><h3>Review & hand over</h3><p>Make agreed refinements and provide final files or link.</p></div>
-</div></div></section>
+<section id="process"><div class="wrap"><div class="heading reveal"><div><div class="kicker">The process</div><h2>From idea to <span class="grad">finished project.</span></h2></div></div><div class="process-drawing reveal" id="svg">
+<div class="process-hand" id="process-hand" aria-hidden="true"><svg viewBox="0 0 64 88" role="presentation"><path d="M24 80c-3-4-5-9-7-14L6 43c-2-5 5-9 9-4l8 10V13c0-7 10-7 10 0v25-7c0-7 10-7 10 0v8-5c0-7 10-7 10 0v10c5-5 12-1 10 5l-6 19c-3 9-9 14-19 14H24Z" fill="#171e30" stroke="#72e6dc" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+<svg class="process-svg" viewBox="0 0 100 620" role="img" aria-label="A line connecting the four project steps">
+<path id="process-line" d="M50 12V608" fill="none" stroke="url(#process-gradient)" stroke-width="3" stroke-linecap="round"/>
+<defs><linearGradient id="process-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a48aff"/><stop offset="1" stop-color="#72e6dc"/></linearGradient></defs>
+<circle class="process-dot" cx="50" cy="80" r="25"/><circle class="process-dot" cx="50" cy="230" r="25"/><circle class="process-dot" cx="50" cy="380" r="25"/><circle class="process-dot" cx="50" cy="530" r="25"/>
+<g class="process-symbol"><path d="M41 80h18M50 71v18M41 230h18M41 221h18M41 380h18l-9 10-9-10ZM41 530h18M50 521v18"/></g>
+</svg>
+<div class="process-cards">
+<article class="process-card"><b>01 / BRIEF</b><h3>Share your idea</h3><p>Tell us the purpose, audience, content and examples you like.</p></article>
+<article class="process-card"><b>02 / PLAN</b><h3>Agree on scope</h3><p>Confirm features, price, deadline and revision limits.</p></article>
+<article class="process-card"><b>03 / CREATE</b><h3>Design & build</h3><p>We create the first version and test desktop and mobile.</p></article>
+<article class="process-card"><b>04 / DELIVER</b><h3>Review & hand over</h3><p>Make agreed refinements and provide final files or link.</p></article>
+</div></div></div></section>
 <section id="contact"><div class="wrap"><div class="contact reveal"><div><div class="kicker">Have a project in mind?</div><h2>Let's make something <span class="grad">useful.</span></h2><p class="muted">Tell us what you need, your project idea and preferred timeline. We'll review the details and get back to you.</p><p class="note">Use a parent/guardian-supervised contact email. Do not publish your personal phone number, home address or school details.</p></div><form id="form"><input class="field" name="name" placeholder="Your name or organisation" maxlength="70" required><input class="field" name="email" type="email" placeholder="Your email address" maxlength="120" required><select class="field" name="type" required><option value="">What do you need?</option><option>HTML presentation</option><option>Website / landing page</option><option>Digital invitation / greeting</option><option>Something else</option></select><textarea class="field" name="message" placeholder="A few details about your project..." maxlength="1500" required></textarea><button class="btn" type="submit">Prepare project enquiry ↗</button><p class="note" id="formnote">Before publishing, add a supervised contact email in the script. This form opens an email draft; it does not send automatically.</p></form></div></div></section></main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> PixelDeck Studio</span><span>Interactive presentations · Creative websites</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
 const CONTACT_EMAIL="YOUR_SUPERVISED_EMAIL@example.com";
+/* GSAP + ScrollTrigger: SVG line draws as visitors scroll through the project journey.
+   Native SVG dash animation is used instead of the paid DrawSVGPlugin dependency. */
+(function initScrollDrawing(){
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce || !document.querySelector("#svg")) return;
+ const loadScript=(src)=>new Promise((resolve,reject)=>{const el=document.createElement("script");el.src=src;el.onload=resolve;el.onerror=reject;document.head.appendChild(el)});
+ Promise.all([
+  loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"),
+  loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js")
+ ]).then(()=>{
+  if(!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const line=document.querySelector("#process-line");
+  const hand=document.querySelector("#process-hand");
+  const dots=gsap.utils.toArray(".process-dot");
+  const symbols=gsap.utils.toArray(".process-symbol");
+  if(!line || !hand) return;
+  const length=line.getTotalLength();
+  gsap.set(line,{strokeDasharray:length,strokeDashoffset:length});
+  gsap.set(dots,{autoAlpha:0,scale:.55});
+  gsap.set(symbols,{autoAlpha:0});
+  gsap.timeline({scrollTrigger:{trigger:"#svg",start:"top 72%",end:"bottom 72%",scrub:1}})
+   .to(line,{strokeDashoffset:0,ease:"none",duration:1},0)
+   .to(hand,{y:510,ease:"none",duration:1},0)
+   .to(dots,{autoAlpha:1,scale:1,stagger:.22,ease:"back.out(1.7)",duration:.12},.08)
+   .to(symbols,{autoAlpha:1,stagger:.22,duration:.08},.1);
+  ScrollTrigger.refresh();
+ }).catch(()=>{document.querySelectorAll(".process-dot,.process-symbol").forEach(el=>{el.style.opacity="1"});lineFallback()});
+ function lineFallback(){const line=document.querySelector("#process-line");if(line){line.style.strokeDasharray="none";line.style.strokeDashoffset="0"}}
+})();
 document.getElementById("year").textContent=new Date().getFullYear();
 const progress=document.getElementById("scroll-progress");
 let scrollTick=false;
