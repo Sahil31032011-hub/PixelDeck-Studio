@@ -95,10 +95,9 @@ const CONTACT_EMAIL="YOUR_SUPERVISED_EMAIL@example.com";
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(reduce || !document.querySelector("#svg")) return;
  const loadScript=(src)=>new Promise((resolve,reject)=>{const el=document.createElement("script");el.src=src;el.onload=resolve;el.onerror=reject;document.head.appendChild(el)});
- Promise.all([
-  loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"),
-  loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js")
- ]).then(()=>{
+ loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js")
+ .then(()=>loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"))
+ .then(()=>{
   if(!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   const line=document.querySelector("#process-line");
