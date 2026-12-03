@@ -84,6 +84,17 @@ section{padding:70px 0}.heading{display:flex;justify-content:space-between;gap:2
 .faq-list details p{color:var(--muted);font-size:14px;margin:0;padding:0 0 18px}
 .footer-links{display:flex;gap:18px;flex-wrap:wrap}
 .footer-links a:hover{color:var(--cyan)}
+
+.social-connect{margin:26px 0 24px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.social-connect h2{font-size:clamp(21px,3vw,27px);margin:0 0 5px;letter-spacing:-.5px}
+.social-connect p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.social-profile{display:inline-flex;align-items:center;gap:11px;padding:11px 16px;border:1px solid #ffffff26;border-radius:13px;background:#ffffff08;transition:transform .2s,border-color .2s,background .2s}
+.social-profile:hover{transform:translateY(-3px);border-color:#a48aff99;background:#a48aff12}
+.social-profile svg{width:23px;height:23px;fill:currentColor;flex:none}
+.social-profile span{font-weight:750;font-size:14px}
+.social-profile small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+@media(prefers-reduced-motion:reduce){.social-profile{transition:none}}
+
 @media(max-width:800px){.highlight-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.highlight-grid{grid-template-columns:1fr}.footer-links{gap:12px}}
 
@@ -505,7 +516,15 @@ body[data-theme="light"] .float{background:#fff;color:#26304a;border-color:#1721
 </div></div></section>
 <section id="free-demo"><div class="wrap"><div class="heading reveal"><div><div class="kicker">Start with a free sample</div><h2>Get your <span class="grad">1 free demo.</span></h2><p class="muted">Share your project details using the form below. One free demo per customer. After submitting, WhatsApp will open with your request details ready to send.</p></div></div><div class="card reveal" style="padding:12px;overflow:hidden"><iframe data-tally-src="https://tally.so/embed/Z96v2B?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0" title="PixelDeck Studio — 1 Demo Free" style="border:0;border-radius:12px;background:transparent"></iframe></div><p class="note" style="margin-top:12px">Please share only the project information needed for your enquiry. Customer communication and any payment arrangements are supervised by a parent or guardian.</p></div></section>
 <section id="contact"><div class="wrap"><div class="contact reveal"><div><img class="contact-photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Creative team discussing a project" loading="lazy"><div class="kicker">Have a project in mind?</div><h2>Let's make something <span class="grad">useful.</span></h2><p class="muted">Tell us what you need, your project idea and preferred timeline. We'll review the details and get back to you.</p><p class="note">WhatsApp enquiries are handled through a parent/guardian-supervised contact number. Do not publish a home address or school details.</p></div><form id="form"><input class="field" name="name" placeholder="Your name or organisation" maxlength="70" required><select class="field" name="type" required><option value="">What do you need?</option><option>HTML presentation</option><option>Website / landing page</option><option>Digital invitation / greeting</option><option>Something else</option></select><textarea class="field" name="message" placeholder="A few details about your project..." maxlength="1500" required></textarea><div class="actions" style="margin-top:4px"><button class="btn" type="submit">Send via WhatsApp ↗</button></div><p class="note" id="formnote">WhatsApp will open a pre-filled enquiry to our contact number. Review it and press Send in WhatsApp.</p></form></div></div></section></main>
-<footer class="footer-cinema"><div class="wrap footer-inner"><div class="footer-wordmark" aria-label="PixelDeck Studio">PIXELDECK</div><p class="muted">Ideas, shaped into digital experiences.</p><img class="footer-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80" alt="Bright modern creative workspace" loading="lazy"><div class="foot"><span>© <span id="year"></span> PixelDeck Studio <span class="footer-creator">· Created by <strong>Sahil</strong></span></span><div class="footer-links"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><a href="#top">Back to top ↑</a></div><p class="note" style="margin:14px 0 0">Project examples include live demos and labelled concept studies. Sample content is illustrative.</p></div></footer>
+<footer class="footer-cinema"><div class="wrap footer-inner"><div class="footer-wordmark" aria-label="PixelDeck Studio">PIXELDECK</div><p class="muted">Ideas, shaped into digital experiences.</p><img class="footer-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80" alt="Bright modern creative workspace" loading="lazy"><div class="social-connect" aria-label="Social media profiles">
+<h2>Connect With Me</h2>
+<p>Follow PixelDeck Studio’s creator and explore more projects.</p>
+<a class="social-profile" href="https://github.com/Sahil31032011-hub" target="_blank" rel="noopener noreferrer" aria-label="Visit Sahil on GitHub">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.77 2.25 3.4 1.7.1-.73.39-1.23.7-1.52-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.6 0c2.14-1.46 3.08-1.16 3.08-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.03 0 4.32-2.64 5.28-5.15 5.56.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+<span>GitHub<small>@Sahil31032011-hub</small></span>
+</a>
+</div>
+<div class="foot"><span>© <span id="year"></span> PixelDeck Studio <span class="footer-creator">· Created by <strong>Sahil</strong></span></span><div class="footer-links"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><a href="#top">Back to top ↑</a></div><p class="note" style="margin:14px 0 0">Project examples include live demos and labelled concept studies. Sample content is illustrative.</p></div></footer>
 <script>
 
 /* GSAP + ScrollTrigger: SVG line draws as visitors scroll through the project journey.
