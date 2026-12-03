@@ -620,7 +620,7 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.matc
    (word.length>=4&&candidate.length>=4&&editDistance(word,candidate)<=Math.max(1,Math.floor(candidate.length/4)))));
  }
  function getReply(question){
-  const words=normalizeWords(question);
+  const words=normalizeWords(question),joined=words.join(" ");
   const hindi=/[\u0900-\u097F]/.test(question);
   const hinglish=/\b(kya|kaise|kitna|kitne|kitni|chahiye|batao|btao|hai|hain|karo|karna|milega|milta|paise|daam|shuru|shuruat|banao|banwana|bhejo|mujhe|aap|mera|meri|ka|ki|ke|mein|nahi|haan|kar|do|ho|hoga|hogi)\b/i.test(question);
   const hi=hindi||hinglish;
