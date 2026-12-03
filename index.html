@@ -405,6 +405,10 @@ header .menu{display:flex!important;align-items:center;justify-content:center;fl
 }
 
 
+/* Keep header actions grouped at the far-right: Start a project, then Menu. */
+header .wrap>nav{margin-left:auto}
+header .wrap>nav>.cta{order:1}
+header .wrap>nav>.menu{order:2}
 /* Header actions: project CTA beside menu; theme control is the final dropdown item. */
 header .cta{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 15px;font-size:13px;flex:0 0 auto}
 header .navlinks .theme-toggle{display:flex;width:100%;justify-content:flex-start;gap:10px;margin-top:8px;padding:12px 10px;border-radius:10px;border:1px solid var(--line);background:#141a29;color:#fff;font:700 13px/1.2 inherit}
