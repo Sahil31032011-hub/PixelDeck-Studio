@@ -405,7 +405,21 @@ header .menu{display:flex!important;align-items:center;justify-content:center;fl
 }
 
 
-/* Keep header actions grouped at the far-right: Start a project, then Menu. */
+/* Header alignment fix: brand stays left; project CTA and menu stay together at far right. */
+header .wrap>nav{width:100%;display:flex!important;justify-content:flex-start!important;align-items:center}
+header .wrap>nav>.brand{margin-right:auto;flex:0 1 auto}
+header .wrap>nav>.cta{display:inline-flex!important;visibility:visible!important;order:2;flex:0 0 auto;margin-left:0}
+header .wrap>nav>.menu{display:flex!important;visibility:visible!important;order:3;flex:0 0 44px;margin-left:0}
+header .wrap>nav>.navlinks{position:absolute;right:0;left:auto}
+@media(max-width:800px){
+ header .wrap>nav{gap:9px}
+ header .wrap>nav>.cta{display:inline-flex!important;padding:9px 11px;font-size:12px}
+}
+@media(max-width:600px){
+ header .wrap>nav>.cta{display:inline-flex!important;padding:8px 9px;font-size:11px}
+ header .wrap>nav>.menu{display:flex!important}
+}
+
 header .wrap>nav{margin-left:auto}
 header .wrap>nav>.cta{order:1}
 header .wrap>nav>.menu{order:2}
