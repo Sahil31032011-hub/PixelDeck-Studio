@@ -245,8 +245,18 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const body="Hello PixelDeck Studio,\n\nName: "+d.get("name")+"\nProject: "+d.get("type")+"\n\nProject details:\n"+d.get("message");window.open("https://api.whatsapp.com/send?phone=918271052446&text="+encodeURIComponent(body),"_blank","noopener");});
 
-// If an external photo fails, retry with a known-good studio image instead of leaving an empty frame.
-document.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{if(img.dataset.fallbackApplied)return;img.dataset.fallbackApplied="1";img.src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80";}));
+// Keep image frames visible if an external image host fails or an image failed before this script ran.
+function showImageFallback(img){
+ if(img.dataset.fallbackApplied)return;
+ img.dataset.fallbackApplied="1";
+ const label=(img.alt||"PixelDeck Studio").replace(/[<>&"]/g,"").slice(0,52);
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#302458"/><stop offset="1" stop-color="#15505a"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="930" cy="170" r="230" fill="#a48aff" opacity=".18"/><circle cx="220" cy="700" r="280" fill="#72e6dc" opacity=".12"/><rect x="90" y="90" width="1020" height="620" rx="34" fill="#090b12" opacity=".28" stroke="#ffffff" stroke-opacity=".35"/><text x="600" y="365" fill="#ffffff" font-family="Arial,sans-serif" font-size="54" font-weight="700" text-anchor="middle">PIXELDECK STUDIO</text><text x="600" y="440" fill="#d8fff8" font-family="Arial,sans-serif" font-size="27" text-anchor="middle">' + label + '</text></svg>';
+ img.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+document.querySelectorAll("img").forEach(img=>{
+ img.addEventListener("error",()=>showImageFallback(img));
+ if(img.complete&&img.naturalWidth===0)showImageFallback(img);
+});
 
 /* Project category filters */
 document.querySelectorAll(".filter-btn").forEach(button=>button.addEventListener("click",()=>{
