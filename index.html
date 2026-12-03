@@ -159,7 +159,10 @@ section{padding:70px 0}.heading{display:flex;justify-content:space-between;gap:2
 .logo-mark .logo-monogram{stroke-dasharray:105;stroke-dashoffset:0;animation:logoDraw 4.5s ease-in-out infinite}
 .logo-mark .logo-pixel{transform-origin:38px 12px;animation:logoPixelPulse 2.8s ease-in-out infinite}
 .logo-mark .logo-orbit{stroke-dasharray:48;stroke-dashoffset:48;animation:logoOrbitDraw 4.5s ease-in-out infinite}
-@keyframes logoDraw{0%,15%,100%{stroke-dashoffset:0}45%,65%{stroke-dashoffset:105}}\n@keyframes logoOrbitDraw{0%,15%,100%{stroke-dashoffset:48}45%,65%{stroke-dashoffset:0}}\n@keyframes logoPixelPulse{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}\n@keyframes logoLayerTop{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes logoDraw{0%,15%,100%{stroke-dashoffset:0}45%,65%{stroke-dashoffset:105}}
+@keyframes logoOrbitDraw{0%,15%,100%{stroke-dashoffset:48}45%,65%{stroke-dashoffset:0}}
+@keyframes logoPixelPulse{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes logoLayerTop{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes logoLayerMid{0%,100%{transform:translateY(0)}50%{transform:translateY(1px)}}
 @keyframes logoLayerFront{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 @keyframes logoSpark{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}
@@ -338,7 +341,20 @@ body[data-theme="light"] .float{background:#fff;color:#26304a;border-color:#1721
 @media(prefers-reduced-motion:reduce){.network-globe,.network-node,.footer-cinema .footer-wordmark{animation:none!important}}
 
 .assistant-reply-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.assistant-reply-links a{display:inline-flex;padding:7px 10px;border-radius:9px;border:1px solid #72e6dc55;background:#72e6dc12;color:#a9fff5;font-size:12px;font-weight:750;text-decoration:none}.assistant-reply-links a:hover{background:#72e6dc25;border-color:#72e6dc;transform:translateY(-1px)}
-\n/* Creator identity: visible animated signature */\n.creator-signature{width:max-content;max-width:100%;display:flex;align-items:center;gap:10px;margin:17px 0 2px;padding:8px 15px;border:1px solid #a48aff77;border-radius:999px;background:linear-gradient(110deg,#a48aff16,#72e6dc12);box-shadow:0 0 0 1px #ffffff08,inset 0 0 22px #a48aff0c;position:relative;overflow:hidden;animation:creatorFloat 4s ease-in-out infinite}\n.creator-signature:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(100deg,transparent,#ffffff22,transparent);animation:creatorShine 4.5s ease-in-out infinite}\n.creator-label{font-size:9px;letter-spacing:1.7px;font-weight:850;color:var(--muted)}\n.creator-signature strong{font-size:17px;letter-spacing:3px;font-weight:950;background:linear-gradient(100deg,#d7caff,var(--cyan),#ffadd5,#d7caff);background-size:220% auto;color:transparent;background-clip:text;animation:gradientFlow 4s linear infinite;filter:drop-shadow(0 0 9px #a48aff55)}\n.creator-spark{color:var(--cyan);font-size:15px;animation:creatorSpark 1.8s ease-in-out infinite}\n.footer-creator{color:#c7cce0}.footer-creator strong{color:var(--cyan);letter-spacing:.7px}\n@keyframes creatorFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}\n@keyframes creatorShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}\n@keyframes creatorSpark{0%,100%{opacity:.55;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(35deg)}}\n@media(max-width:600px){.creator-signature{margin-top:14px;padding:7px 12px}.creator-signature strong{font-size:15px}}\n@media(prefers-reduced-motion:reduce){.creator-signature,.creator-signature:before,.creator-signature strong,.creator-spark{animation:none!important}}\n
+
+/* Creator identity: visible animated signature */
+.creator-signature{width:max-content;max-width:100%;display:flex;align-items:center;gap:10px;margin:17px 0 2px;padding:8px 15px;border:1px solid #a48aff77;border-radius:999px;background:linear-gradient(110deg,#a48aff16,#72e6dc12);box-shadow:0 0 0 1px #ffffff08,inset 0 0 22px #a48aff0c;position:relative;overflow:hidden;animation:creatorFloat 4s ease-in-out infinite}
+.creator-signature:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(100deg,transparent,#ffffff22,transparent);animation:creatorShine 4.5s ease-in-out infinite}
+.creator-label{font-size:9px;letter-spacing:1.7px;font-weight:850;color:var(--muted)}
+.creator-signature strong{font-size:17px;letter-spacing:3px;font-weight:950;background:linear-gradient(100deg,#d7caff,var(--cyan),#ffadd5,#d7caff);background-size:220% auto;color:transparent;background-clip:text;animation:gradientFlow 4s linear infinite;filter:drop-shadow(0 0 9px #a48aff55)}
+.creator-spark{color:var(--cyan);font-size:15px;animation:creatorSpark 1.8s ease-in-out infinite}
+.footer-creator{color:#c7cce0}.footer-creator strong{color:var(--cyan);letter-spacing:.7px}
+@keyframes creatorFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes creatorShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@keyframes creatorSpark{0%,100%{opacity:.55;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(35deg)}}
+@media(max-width:600px){.creator-signature{margin-top:14px;padding:7px 12px}.creator-signature strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.creator-signature,.creator-signature:before,.creator-signature strong,.creator-spark{animation:none!important}}
+
 /* Creator profile: toolkit, journey, vision and selected work */
 .creator-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 8% 12%,#a48aff12,transparent 34%),radial-gradient(ellipse at 92% 58%,#72e6dc0c,transparent 32%)}
 .creator-hero{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(25px,5vw,65px);align-items:center;padding:22px 0 50px}
