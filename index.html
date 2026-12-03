@@ -384,20 +384,24 @@ body[data-theme="light"] .float{background:#fff;color:#26304a;border-color:#1721
 @media(max-width:560px){.creator-skill-grid,.creator-project-grid{grid-template-columns:1fr}.creator-project-copy p{min-height:0}.creator-journey{padding:18px}.creator-orbit{width:185px}}
 @media(prefers-reduced-motion:reduce){.creator-orbit,.creator-orbit:before,.creator-orbit:after,.creator-orbit i,.creator-signoff:before{animation:none!important}}
 
-/* Responsive navigation: keep the menu control visible on phones and tablets. */
+/* Unified navigation: menu button stays at the right edge on every screen size. */
+header .wrap nav{position:relative;gap:12px;min-width:0}
+header .brand{white-space:nowrap}
+header .navlinks{display:none;position:absolute;top:calc(100% + 10px);right:0;left:auto;width:min(320px,calc(100vw - 24px));background:#0c111e;padding:16px;flex-direction:column;gap:6px;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;z-index:1000;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 30px #0008}
+header .navlinks a{display:block;padding:12px 10px;border-radius:10px}
+header .navlinks a:active,header .navlinks a:focus-visible{background:#a48aff18}
+header .navlinks.open{display:flex}
+header .menu{display:flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:42px;min-width:44px;padding:0;font-size:22px;line-height:1;position:relative;z-index:1001;visibility:visible;opacity:1}
 @media(max-width:800px){
-  header .wrap nav{gap:10px;min-width:0}
-  header .brand{font-size:16px;gap:7px;white-space:nowrap;flex:0 1 auto}
-  header .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#0c111e;padding:16px;flex-direction:column;gap:6px;max-height:calc(100vh - 82px);max-height:calc(100dvh - 82px);overflow-y:auto;overscroll-behavior:contain;z-index:1000;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #0008}
-  header .navlinks a{display:block;padding:12px 10px;border-radius:10px}
-  header .navlinks.open{display:flex}
-  header .menu{display:flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:42px;min-width:44px;padding:0;font-size:22px;line-height:1;position:relative;z-index:1001;visibility:visible;opacity:1}
+  header .wrap nav{gap:9px}
+  header .brand{font-size:16px;gap:7px;flex:0 1 auto}
   header .cta{display:none}
 }
 @media(max-width:600px){
   header .theme-toggle .theme-label{display:none}
   header .theme-toggle{padding:7px 9px;min-width:36px}
   header .brand .mark{padding:4px 8px}
+  header .navlinks{width:min(320px,calc(100vw - 16px))}
 }
 
 </style></head><body><div class="page-loader" id="pageLoader" aria-label="Loading PixelDeck Studio"><div class="loader-mark"><span>P</span><i></i><span>D</span></div><div class="loader-track"><span></span></div><small>PIXELDECK STUDIO</small></div>
