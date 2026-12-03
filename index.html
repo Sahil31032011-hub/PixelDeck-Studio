@@ -383,6 +383,23 @@ body[data-theme="light"] .float{background:#fff;color:#26304a;border-color:#1721
 @media(max-width:800px){.creator-hero{grid-template-columns:1fr;text-align:center}.creator-orbit{width:210px}.creator-pills{justify-content:center}.creator-skill-grid{grid-template-columns:repeat(2,1fr)}.creator-journey{grid-template-columns:1fr}.creator-project-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.creator-skill-grid,.creator-project-grid{grid-template-columns:1fr}.creator-project-copy p{min-height:0}.creator-journey{padding:18px}.creator-orbit{width:185px}}
 @media(prefers-reduced-motion:reduce){.creator-orbit,.creator-orbit:before,.creator-orbit:after,.creator-orbit i,.creator-signoff:before{animation:none!important}}
+
+/* Responsive navigation: keep the menu control visible on phones and tablets. */
+@media(max-width:800px){
+  header .wrap nav{gap:10px;min-width:0}
+  header .brand{font-size:16px;gap:7px;white-space:nowrap;flex:0 1 auto}
+  header .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#0c111e;padding:16px;flex-direction:column;gap:6px;max-height:calc(100vh - 82px);max-height:calc(100dvh - 82px);overflow-y:auto;overscroll-behavior:contain;z-index:1000;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #0008}
+  header .navlinks a{display:block;padding:12px 10px;border-radius:10px}
+  header .navlinks.open{display:flex}
+  header .menu{display:flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:42px;min-width:44px;padding:0;font-size:22px;line-height:1;position:relative;z-index:1001;visibility:visible;opacity:1}
+  header .cta{display:none}
+}
+@media(max-width:600px){
+  header .theme-toggle .theme-label{display:none}
+  header .theme-toggle{padding:7px 9px;min-width:36px}
+  header .brand .mark{padding:4px 8px}
+}
+
 </style></head><body><div class="page-loader" id="pageLoader" aria-label="Loading PixelDeck Studio"><div class="loader-mark"><span>P</span><i></i><span>D</span></div><div class="loader-track"><span></span></div><small>PIXELDECK STUDIO</small></div>
 <div id="scroll-progress" aria-hidden="true"></div>
 <header><div class="wrap"><nav><a class="brand" href="#top" aria-label="PixelDeck Studio home"><span class="mark logo-mark"><svg viewBox="0 0 48 48" role="img" aria-label="PixelDeck Studio monogram logo"><defs><linearGradient id="pdLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".52" stop-color="#d9ceff"/><stop offset="1" stop-color="#72e6dc"/></linearGradient></defs><path class="logo-monogram" d="M10 38V10h13.5a9 9 0 0 1 0 18H10M24 28h4.5a10 10 0 0 1 0 20H24" transform="translate(0 -4)" fill="none" stroke="url(#pdLogoGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-pixel" d="M34 7h5v5h-5zM39 14h4v4h-4z" fill="#fff"/><path class="logo-orbit" d="M7 39 39 7" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round"/></svg></span><span>PixelDeck Studio</span></a><div class="navlinks" id="links"><a href="#creator">Creator</a><a href="#services">Services</a><a href="#work">Work</a><a href="#skills-dashboard">Toolkit</a><a href="#calculator">Estimate</a><a href="#highlights">Why us</a><a href="#pricing">Pricing</a><a href="#free-demo">Free Demo</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><a class="cta" href="#contact">Start a project ↗</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light mode</span></button><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="links" aria-expanded="false">☰</button></nav></div></header>
