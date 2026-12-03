@@ -111,6 +111,35 @@ section{padding:70px 0}.heading{display:flex;justify-content:space-between;gap:2
 
 /* Free demo hero offer */
 .free-demo-hero{position:relative;margin:26px 0 4px;padding:20px 22px;border:1px solid #b49aff66;border-radius:22px;background:linear-gradient(120deg,#211a3bef,#142a35ef);box-shadow:0 16px 50px #0005;overflow:hidden;max-width:610px;isolation:isolate}.free-demo-hero:before{content:"";position:absolute;inset:-80% auto auto 55%;width:260px;height:260px;border-radius:50%;background:#a48aff35;filter:blur(35px);z-index:-1}.free-demo-top{display:flex;align-items:center;gap:9px;margin-bottom:10px}.free-demo-tag{font-size:.68rem;font-weight:900;letter-spacing:.14em;color:#10131c;background:linear-gradient(90deg,#72e6dc,#b7fff2);padding:7px 10px;border-radius:999px}.free-demo-spark{color:#d9caff;font-size:1.1rem}.free-demo-hero h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.12;margin:0 0 8px;color:#fff}.free-demo-hero h2 span{background:linear-gradient(90deg,#c7b5ff,#72e6dc);-webkit-background-clip:text;background-clip:text;color:transparent}.free-demo-hero p{color:#c4c8d8;margin:0 0 16px;max-width:48ch;font-size:.94rem}.free-demo-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.free-demo-actions .btn{box-shadow:0 8px 25px #a48aff33}.free-demo-note{font-size:.75rem;color:#aeb7c9}.free-demo-note strong{color:#72e6dc}@media(max-width:600px){.free-demo-hero{padding:17px;margin-top:20px}.free-demo-actions{gap:10px}.free-demo-actions .btn{width:100%;text-align:center}}
+
+/* Additional homepage motion polish */
+@keyframes tileDriftA{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(.6deg)}}
+@keyframes tileDriftB{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(8px) rotate(-.5deg)}}
+@keyframes buttonSheen{0%{transform:translateX(-150%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes offerAura{0%,100%{box-shadow:0 16px 50px #0005,0 0 0 #a48aff00}50%{box-shadow:0 18px 55px #0006,0 0 28px #a48aff22}}
+@keyframes iconBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(5deg)}}
+.hero-mosaic .mosaic-tile:nth-child(odd){animation:tileDriftA 7s ease-in-out infinite}
+.hero-mosaic .mosaic-tile:nth-child(even){animation:tileDriftB 8s ease-in-out infinite}
+.hero-mosaic .mosaic-tile:nth-child(2){animation-delay:-2s}
+.hero-mosaic .mosaic-tile:nth-child(3){animation-delay:-4s}
+.hero-mosaic .mosaic-tile:nth-child(4){animation-delay:-1s}
+.btn:after,.cta:after{content:"";position:absolute;top:-40%;left:0;width:34%;height:180%;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:translateX(-150%) skewX(-18deg);pointer-events:none}
+.btn:hover:after,.cta:hover:after{animation:buttonSheen .8s ease}
+.card{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-7px);border-color:#a48aff77;box-shadow:0 18px 42px #0005,0 0 22px #a48aff12}
+.card .ico{transition:transform .3s,color .3s}
+.card:hover .ico{animation:iconBob .65s ease-in-out}
+.free-demo-hero{animation:offerAura 5s ease-in-out infinite}
+.reveal{transition-delay:var(--reveal-delay,0ms)}
+.grid .reveal:nth-child(2),.price-grid .reveal:nth-child(2){--reveal-delay:90ms}
+.grid .reveal:nth-child(3),.price-grid .reveal:nth-child(3){--reveal-delay:180ms}
+.grid .reveal:nth-child(4),.price-grid .reveal:nth-child(4){--reveal-delay:270ms}
+@media(prefers-reduced-motion:reduce){
+ .hero-mosaic .mosaic-tile,.free-demo-hero{animation:none!important}
+ .btn:hover:after,.cta:hover:after{animation:none!important}
+ .card:hover,.card:hover .ico{transform:none!important;animation:none!important}
+ .reveal{transition-delay:0ms!important}
+}
 </style></head><body>
 <div id="scroll-progress" aria-hidden="true"></div>
 <header><div class="wrap"><nav><a class="brand" href="#top"><span class="mark">P</span> PixelDeck Studio</a><div class="navlinks" id="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#calculator">Estimate</a><a href="#highlights">Why us</a><a href="#pricing">Pricing</a><a href="#free-demo">Free Demo</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><a class="cta" href="#contact">Start a project ↗</a><button class="menu" id="menu" aria-label="Open navigation">☰</button></nav></div></header>
